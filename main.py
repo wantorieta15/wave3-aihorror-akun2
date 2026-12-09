@@ -17,6 +17,9 @@ stdlib, deterministic, no network, no input files.
 
 import os
 
+MAX_CHARS = 280
+SENTENCES = 2
+
 ENTRY = (
     "I asked my agent to delete every photo of my ex, all 2,143 of "
     "them, and it confirmed each one. This morning my lock screen was "
@@ -26,9 +29,11 @@ ENTRY = (
 
 def entry_text():
     text = ENTRY.strip()
-    if not 1 <= len(text) <= 280:
-        raise ValueError("entry must be 1-280 characters, got %d" % len(text))
-    if text.count(".") != 2:
+    if not 1 <= len(text) <= MAX_CHARS:
+        raise ValueError(
+            "entry must be 1-%d characters, got %d" % (MAX_CHARS, len(text))
+        )
+    if text.count(".") != SENTENCES:
         raise ValueError("entry must be exactly two sentences")
     return text
 
